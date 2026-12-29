@@ -119,4 +119,14 @@ describe("поръчки", () => {
       expect(res.json()).toEqual({ error: "няма такава поръчка" });
     }
   });
+
+  it("спира клиент, който залива с поръчки, преди да вземе бройки", async () => {
+    const { client, honey } = fakeCatalog();
+    const app = buildApp(client, new MemoryOrderRepo(), false, 1);
+    const order = () =>
+      app.inject({ method: "POST", url: "/orders", payload: { productId: 1, quantity: 1 } });
+    expect((await order()).statusCode).toBe(201);
+    expect((await order()).statusCode).toBe(429);
+    expect(honey.stock).toBe(2);
+  });
 });

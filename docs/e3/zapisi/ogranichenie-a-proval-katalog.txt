@@ -1,0 +1,9 @@
+$ npm test (catalog) · 2026-12-29T20:36:13Z
+      Tests  2 failed | 7 passed (9)
+     → expected 200 to be 429 // Object.is equality
+   × ограничение на заявките > брои всеки клиент отделно 2ms
+   × ограничение на заявките > спира клиент, който залива каталога, но не и вътрешните заявки 5ms
+ FAIL  test/app.test.ts > ограничение на заявките > брои всеки клиент отделно
+ FAIL  test/app.test.ts > ограничение на заявките > спира клиент, който залива каталога, но не и вътрешните заявки
+AssertionError: expected 200 to be 429 // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯

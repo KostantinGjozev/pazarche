@@ -37,7 +37,7 @@ export class HttpCatalogClient implements CatalogClient {
       `/products/${id}/stock`,
       {
         method: "POST",
-        headers: { "content-type": "application/json", "x-internal-key": this.internalKey },
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({ change }),
       },
       caller
@@ -54,7 +54,11 @@ export class HttpCatalogClient implements CatalogClient {
     try {
       const res = await fetch(this.baseUrl + path, {
         ...init,
-        headers: { ...init.headers, "x-request-id": caller.id },
+        headers: {
+          ...init.headers,
+          "x-request-id": caller.id,
+          "x-internal-key": this.internalKey,
+        },
         signal: AbortSignal.timeout(2000),
       });
       result = String(res.status);
