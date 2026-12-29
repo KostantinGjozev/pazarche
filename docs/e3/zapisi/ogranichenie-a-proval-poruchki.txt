@@ -1,0 +1,7 @@
+$ npm test (orders) · 2026-12-29T20:36:14Z
+      Tests  1 failed | 8 passed (9)
+     → expected 201 to be 429 // Object.is equality
+   × поръчки > спира клиент, който залива с поръчки, преди да вземе бройки 6ms
+ FAIL  test/app.test.ts > поръчки > спира клиент, който залива с поръчки, преди да вземе бройки
+AssertionError: expected 201 to be 429 // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯

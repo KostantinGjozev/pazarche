@@ -67,3 +67,24 @@ describe("промяна на наличността", () => {
     expect((await app.inject({ url: "/products/1" })).json().stock).toBe(5);
   });
 });
+
+describe("ограничение на заявките", () => {
+  it("спира клиент, който залива каталога, но не и вътрешните заявки", async () => {
+    const app = buildApp(repo, "test-key", false, 3);
+    const read = (headers = {}) => app.inject({ url: "/products", headers });
+    for (let i = 0; i < 3; i++) expect((await read()).statusCode).toBe(200);
+    const res = await read();
+    expect(res.statusCode).toBe(429);
+    expect(Number(res.headers["retry-after"])).toBeGreaterThan(0);
+    expect((await read({ "x-internal-key": "test-key" })).statusCode).toBe(200);
+    expect((await app.inject({ url: "/health" })).statusCode).toBe(200);
+  });
+
+  it("брои всеки клиент отделно", async () => {
+    const app = buildApp(repo, "test-key", false, 1);
+    const read = (remoteAddress: string) => app.inject({ url: "/products", remoteAddress });
+    expect((await read("10.0.0.1")).statusCode).toBe(200);
+    expect((await read("10.0.0.1")).statusCode).toBe(429);
+    expect((await read("10.0.0.2")).statusCode).toBe(200);
+  });
+});
