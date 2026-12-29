@@ -4,10 +4,13 @@ services:
     environment:
       POSTGRES_DB: pazarche
       POSTGRES_USER: pazarche
-      # Паролата е само за локална разработка и не е тайна.
+      # Паролите са само за локална разработка и не са тайна.
       POSTGRES_PASSWORD: local-dev-only
+      CATALOG_DB_PASSWORD: catalog-dev-only
+      ORDERS_DB_PASSWORD: orders-dev-only
     volumes:
-      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./db/01-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./db/02-roles.sh:/docker-entrypoint-initdb.d/02-roles.sh:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U pazarche"]
       interval: 2s
@@ -21,7 +24,7 @@ services:
       interval: 2s
       retries: 15
     environment:
-      DATABASE_URL: postgres://pazarche:local-dev-only@db:5432/pazarche
+      DATABASE_URL: postgres://catalog:catalog-dev-only@db:5432/pazarche
       PORT: "3001"
     ports:
       - "3001:3001"
@@ -37,7 +40,7 @@ services:
       interval: 2s
       retries: 15
     environment:
-      DATABASE_URL: postgres://pazarche:local-dev-only@db:5432/pazarche
+      DATABASE_URL: postgres://orders:orders-dev-only@db:5432/pazarche
       CATALOG_URL: http://catalog:3001
       PORT: "3002"
     ports:
