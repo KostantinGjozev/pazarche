@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        service: [catalog, orders]
+    defaults:
+      run:
+        working-directory: services/${{ matrix.service }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.12"
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      # Проверка на зависимостите за известни уязвимости.
+      - run: npm audit --omit=dev --audit-level=high
+
+  build:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Изграждане и стартиране на системата
+        run: docker compose up -d --build --wait
+
+      - name: Проверка, че системата работи (smoke test)
+        run: |
+          curl -fsS localhost:3001/products
+          curl -fsS -X POST localhost:3002/orders \
+            -H 'content-type: application/json' \
+            -d '{"productId":1,"quantity":2}'
+
+      - name: Списък на съставките (SBOM) за всяка услуга
+        uses: anchore/sbom-action@v0
+        with:
+          image: pazarche-catalog
+          format: cyclonedx-json
+          output-file: sbom-catalog.cdx.json
+          upload-artifact: false
+      - uses: anchore/sbom-action@v0
+        with:
+          image: pazarche-orders
+          format: cyclonedx-json
+          output-file: sbom-orders.cdx.json
+          upload-artifact: false
+
+      - name: Запазване на образите като артефакт
+        run: docker save pazarche-catalog pazarche-orders | gzip > images.tar.gz
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pazarche-${{ github.sha }}
+          path: |
+            images.tar.gz
+            sbom-*.cdx.json
+
+      - if: always()
+        run: docker compose logs && docker compose down
