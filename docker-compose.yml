@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:17.2-alpine
+    environment:
+      POSTGRES_DB: pazarche
+      POSTGRES_USER: pazarche
+      # Паролата е само за локална разработка и не е тайна.
+      POSTGRES_PASSWORD: local-dev-only
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pazarche"]
+      interval: 2s
+      retries: 15
+
+  catalog:
+    build: ./services/catalog
+    environment:
+      DATABASE_URL: postgres://pazarche:local-dev-only@db:5432/pazarche
+      PORT: "3001"
+    ports:
+      - "3001:3001"
+    depends_on:
+      db:
+        condition: service_healthy
