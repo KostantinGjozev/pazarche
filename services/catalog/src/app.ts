@@ -1,6 +1,12 @@
 import Fastify from "fastify";
 import type { ProductRepo } from "./products.js";
 
+// Връща номера на продукта или undefined, ако не е цяло положително число.
+function parseId(raw: string): number | undefined {
+  const id = Number(raw);
+  return Number.isInteger(id) && id > 0 ? id : undefined;
+}
+
 export function buildApp(repo: ProductRepo) {
   const app = Fastify({ logger: false });
 
@@ -9,8 +15,8 @@ export function buildApp(repo: ProductRepo) {
   app.get("/products", async () => repo.list());
 
   app.get<{ Params: { id: string } }>("/products/:id", async (req, reply) => {
-    const id = Number(req.params.id);
-    if (!Number.isInteger(id) || id <= 0) {
+    const id = parseId(req.params.id);
+    if (id === undefined) {
       return reply.code(400).send({ error: "невалиден идентификатор" });
     }
     const product = await repo.get(id);
@@ -21,8 +27,8 @@ export function buildApp(repo: ProductRepo) {
   app.post<{ Params: { id: string }; Body: { change: number } }>(
     "/products/:id/stock",
     async (req, reply) => {
-      const id = Number(req.params.id);
-      if (!Number.isInteger(id) || id <= 0) {
+      const id = parseId(req.params.id);
+      if (id === undefined) {
         return reply.code(400).send({ error: "невалиден идентификатор" });
       }
       const product = await repo.changeStock(id, req.body.change);
