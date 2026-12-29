@@ -35,3 +35,34 @@
 - **Е1** · технологичен профил, работеща минимална система и оценка за следващите етапи
 - **Е2** · архитектурно решение и моделиране на заплахи
 - **Е3** · пълен процесен цикъл, доказан с артефакти
+
+## Как се пуска
+
+Нужни са Git и Docker с Docker Compose. Портовете 3001 и 3002 трябва да са свободни.
+
+```
+git clone https://github.com/KostantinGjozev/pazarche.git
+cd pazarche
+docker compose up -d --build --wait
+```
+
+Проверка на каталога и една поръчка:
+
+```
+curl http://127.0.0.1:3001/products
+curl -X POST http://127.0.0.1:3002/orders -H "content-type: application/json" -d '{"productId":1,"quantity":2}'
+```
+
+Втората команда трябва да върне поръчка със сума `2400` (цените се пазят в евроцентове, тоест 24,00 €).
+
+Спиране и изтриване на данните:
+
+```
+docker compose down -v
+```
+
+## Документи
+
+- [Технологичен профил (Е1)](docs/e1/tehnologichen-profil.md)
+- [Дневник на оценките](docs/dnevnik-na-ocenkite.md)
+- [Декларация за изкуствен интелект](docs/deklaraciya-ai.md)
