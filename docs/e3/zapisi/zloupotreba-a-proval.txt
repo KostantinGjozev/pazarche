@@ -1,0 +1,7 @@
+$ npm test (catalog) · 2026-12-29T18:09:15Z
+      Tests  1 failed | 6 passed (7)
+     → expected 200 to be 403 // Object.is equality
+   × промяна на наличността > отказва на външен човек без ключ или с грешен ключ 5ms
+ FAIL  test/app.test.ts > промяна на наличността > отказва на външен човек без ключ или с грешен ключ
+AssertionError: expected 200 to be 403 // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯

@@ -25,10 +25,19 @@ describe("каталог", () => {
 });
 
 describe("промяна на наличността", () => {
+  const KEY = "test-key";
   const fresh = () =>
-    buildApp(new MemoryProductRepo([{ id: 1, name: "Мед от липа", priceCents: 1200, stock: 5 }]));
-  const change = (app: ReturnType<typeof buildApp>, payload: unknown, id = "1") =>
-    app.inject({ method: "POST", url: `/products/${id}/stock`, payload: payload as object });
+    buildApp(
+      new MemoryProductRepo([{ id: 1, name: "Мед от липа", priceCents: 1200, stock: 5 }]),
+      KEY
+    );
+  const change = (app: ReturnType<typeof buildApp>, payload: unknown, key = KEY) =>
+    app.inject({
+      method: "POST",
+      url: "/products/1/stock",
+      payload: payload as object,
+      headers: key ? { "x-internal-key": key } : {},
+    });
 
   it("намалява бройките", async () => {
     const app = fresh();
@@ -49,5 +58,12 @@ describe("промяна на наличността", () => {
     for (const bad of [0, 1.5, "2", null]) {
       expect((await change(fresh(), { change: bad })).statusCode).toBe(400);
     }
+  });
+
+  it("отказва на външен човек без ключ или с грешен ключ", async () => {
+    const app = fresh();
+    expect((await change(app, { change: -5 }, "")).statusCode).toBe(403);
+    expect((await change(app, { change: -5 }, "wrong")).statusCode).toBe(403);
+    expect((await app.inject({ url: "/products/1" })).json().stock).toBe(5);
   });
 });
