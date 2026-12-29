@@ -10,7 +10,12 @@ if (!url || !internalKey) {
   process.exit(1);
 }
 
-const pool = new pg.Pool({ connectionString: url });
+const pool = new pg.Pool({
+  connectionString: url,
+  // По-малко от 2-те секунди, след които поръчките се отказват от каталога.
+  connectionTimeoutMillis: 1500,
+  statement_timeout: 1500,
+});
 const app = buildApp(new PgProductRepo(pool), internalKey, true);
 const port = Number(process.env.PORT ?? 3001);
 

@@ -11,7 +11,11 @@ if (!url || !catalogUrl || !internalKey) {
   process.exit(1);
 }
 
-const pool = new pg.Pool({ connectionString: url });
+const pool = new pg.Pool({
+  connectionString: url,
+  connectionTimeoutMillis: 1500,
+  statement_timeout: 1500,
+});
 const app = buildApp(new HttpCatalogClient(catalogUrl, internalKey), new PgOrderRepo(pool), true);
 const port = Number(process.env.PORT ?? 3002);
 

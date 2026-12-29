@@ -67,6 +67,12 @@ jobs:
           output-file: sbom-orders.cdx.json
           upload-artifact: false
 
+      - name: Версия и брой съставки в списъка
+        run: |
+          for f in sbom-*.cdx.json; do
+            jq -r --arg f "$f" '"\($f): CycloneDX \(.specVersion), \(.components | length) съставки"' "$f"
+          done
+
       - name: Запазване на образите като артефакт
         run: docker save pazarche-catalog pazarche-orders | gzip > images.tar.gz
 
