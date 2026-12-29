@@ -1,0 +1,11 @@
+$ npm test (catalog) · 2026-12-29T18:08:08Z
+      Tests  2 failed | 4 passed (6)
+     → expected 200 to be 400 // Object.is equality
+     → expected 200 to be 409 // Object.is equality
+   × промяна на наличността > отказва промяна, която не е цяло число 4ms
+   × промяна на наличността > отказва, когато бройките не стигат, и не ги променя 6ms
+ FAIL  test/app.test.ts > промяна на наличността > отказва промяна, която не е цяло число
+ FAIL  test/app.test.ts > промяна на наличността > отказва, когато бройките не стигат, и не ги променя
+AssertionError: expected 200 to be 400 // Object.is equality
+AssertionError: expected 200 to be 409 // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯

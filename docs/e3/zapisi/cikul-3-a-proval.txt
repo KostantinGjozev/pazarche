@@ -1,0 +1,7 @@
+$ npm test (orders) · 2026-12-29T18:09:01Z
+      Tests  1 failed | 4 passed (5)
+     → expected 201 to be 409 // Object.is equality
+   × поръчки > не продава една и съща бройка два пъти 8ms
+ FAIL  test/app.test.ts > поръчки > не продава една и съща бройка два пъти
+AssertionError: expected 201 to be 409 // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
