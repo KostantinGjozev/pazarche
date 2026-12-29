@@ -1,0 +1,7 @@
+$ npm test (orders) · 2026-12-29T20:33:18Z
+      Tests  1 failed | 7 passed (8)
+     → expected 200 to be 404 // Object.is equality
+   × поръчки > показва поръчката само на този, който има нейния ключ 8ms
+ FAIL  test/app.test.ts > поръчки > показва поръчката само на този, който има нейния ключ
+AssertionError: expected 200 to be 404 // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
