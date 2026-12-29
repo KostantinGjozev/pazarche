@@ -1,0 +1,130 @@
+наличност преди: "stock":30
+poruchka-1 201 0.073735s
+poruchka-2 201 0.010792s
+poruchka-3 201 0.008634s
+poruchka-4 201 0.008336s
+poruchka-5 201 0.007615s
+poruchka-6 503 2.004112s
+poruchka-7 503 2.002673s
+poruchka-8 201 0.094562s
+poruchka-9 201 0.006679s
+poruchka-10 201 0.005855s
+poruchka-11 201 0.006801s
+poruchka-12 201 0.006041s
+poruchka-13 201 0.005302s
+poruchka-14 201 0.005335s
+наличност след: "stock":18
+== Дневници ==
+{"level":30,"time":"2026-12-29T19:11:39.062Z","service":"orders","reqId":"poruchka-1","req":{"method":"POST","url":"/orders","host":"127.0.0.1:3002","remoteAddress":"172.18.0.1","remotePort":50980},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:39.093Z","service":"orders","reqId":"poruchka-1","dependency":"catalog","path":"/products/4","result":"200","ms":29,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:39.106Z","service":"orders","reqId":"poruchka-1","dependency":"catalog","path":"/products/4/stock","result":"200","ms":10,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:39.135Z","service":"orders","reqId":"poruchka-1","res":{"statusCode":201},"responseTime":72.55689100000018,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:39.843Z","service":"orders","reqId":"poruchka-2","req":{"method":"POST","url":"/orders","host":"127.0.0.1:3002","remoteAddress":"172.18.0.1","remotePort":50990},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:39.847Z","service":"orders","reqId":"poruchka-2","dependency":"catalog","path":"/products/4","result":"200","ms":3,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:39.851Z","service":"orders","reqId":"poruchka-2","dependency":"catalog","path":"/products/4/stock","result":"200","ms":3,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:39.853Z","service":"orders","reqId":"poruchka-2","res":{"statusCode":201},"responseTime":9.359599999999773,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:40.562Z","service":"orders","reqId":"poruchka-3","req":{"method":"POST","url":"/orders","host":"127.0.0.1:3002","remoteAddress":"172.18.0.1","remotePort":51004},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:40.565Z","service":"orders","reqId":"poruchka-3","dependency":"catalog","path":"/products/4","result":"200","ms":3,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:40.568Z","service":"orders","reqId":"poruchka-3","dependency":"catalog","path":"/products/4/stock","result":"200","ms":3,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:40.569Z","service":"orders","reqId":"poruchka-3","res":{"statusCode":201},"responseTime":7.452427000000171,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:41.277Z","service":"orders","reqId":"poruchka-4","req":{"method":"POST","url":"/orders","host":"127.0.0.1:3002","remoteAddress":"172.18.0.1","remotePort":51018},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:41.279Z","service":"orders","reqId":"poruchka-4","dependency":"catalog","path":"/products/4","result":"200","ms":2,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:41.283Z","service":"orders","reqId":"poruchka-4","dependency":"catalog","path":"/products/4/stock","result":"200","ms":4,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:41.284Z","service":"orders","reqId":"poruchka-4","res":{"statusCode":201},"responseTime":7.436182000000372,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:41.992Z","service":"orders","reqId":"poruchka-5","req":{"method":"POST","url":"/orders","host":"127.0.0.1:3002","remoteAddress":"172.18.0.1","remotePort":51028},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:41.995Z","service":"orders","reqId":"poruchka-5","dependency":"catalog","path":"/products/4","result":"200","ms":3,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:41.997Z","service":"orders","reqId":"poruchka-5","dependency":"catalog","path":"/products/4/stock","result":"200","ms":2,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:41.998Z","service":"orders","reqId":"poruchka-5","res":{"statusCode":201},"responseTime":6.669066999999814,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:42.706Z","service":"orders","reqId":"poruchka-6","req":{"method":"POST","url":"/orders","host":"127.0.0.1:3002","remoteAddress":"172.18.0.1","remotePort":51038},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:44.708Z","service":"orders","reqId":"poruchka-6","dependency":"catalog","path":"/products/4","result":"няма отговор","ms":2001,"msg":"извикване на каталога"}
+{"level":50,"time":"2026-12-29T19:11:44.709Z","service":"orders","reqId":"poruchka-6","err":{"type":"CatalogError","message":"каталогът не отговаря: The operation was aborted due to timeout","stack":"Error: каталогът не отговаря\n    at HttpCatalogClient.call (file:///app/dist/catalog-client.js:45:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:10
+{"level":30,"time":"2026-12-29T19:11:44.710Z","service":"orders","reqId":"poruchka-6","res":{"statusCode":503},"responseTime":2003.038203,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:45.417Z","service":"orders","reqId":"poruchka-7","req":{"method":"POST","url":"/orders","host":"127.0.0.1:3002","remoteAddress":"172.18.0.1","remotePort":51040},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:47.418Z","service":"orders","reqId":"poruchka-7","dependency":"catalog","path":"/products/4","result":"няма отговор","ms":2001,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:39.086Z","service":"catalog","reqId":"poruchka-1","req":{"method":"GET","url":"/products/4","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50546},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:39.087Z","service":"catalog","reqId":"poruchka-1","res":{"statusCode":200},"responseTime":1.2187059999996563,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:39.101Z","service":"catalog","reqId":"poruchka-1","req":{"method":"POST","url":"/products/4/stock","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50558},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:39.105Z","service":"catalog","reqId":"poruchka-1","res":{"statusCode":200},"responseTime":4.333056999999826,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:39.845Z","service":"catalog","reqId":"poruchka-2","req":{"method":"GET","url":"/products/4","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50546},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:39.847Z","service":"catalog","reqId":"poruchka-2","res":{"statusCode":200},"responseTime":1.0355800000006639,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:39.849Z","service":"catalog","reqId":"poruchka-2","req":{"method":"POST","url":"/products/4/stock","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50558},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:39.851Z","service":"catalog","reqId":"poruchka-2","res":{"statusCode":200},"responseTime":1.4044250000006286,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:40.563Z","service":"catalog","reqId":"poruchka-3","req":{"method":"GET","url":"/products/4","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50546},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:40.565Z","service":"catalog","reqId":"poruchka-3","res":{"statusCode":200},"responseTime":1.7784789999996065,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:40.566Z","service":"catalog","reqId":"poruchka-3","req":{"method":"POST","url":"/products/4/stock","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50558},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:40.568Z","service":"catalog","reqId":"poruchka-3","res":{"statusCode":200},"responseTime":1.1406579999993482,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:41.278Z","service":"catalog","reqId":"poruchka-4","req":{"method":"GET","url":"/products/4","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50546},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:41.279Z","service":"catalog","reqId":"poruchka-4","res":{"statusCode":200},"responseTime":0.9200160000000324,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:41.280Z","service":"catalog","reqId":"poruchka-4","req":{"method":"POST","url":"/products/4/stock","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50558},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:41.283Z","service":"catalog","reqId":"poruchka-4","res":{"statusCode":200},"responseTime":2.82220099999995,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:41.993Z","service":"catalog","reqId":"poruchka-5","req":{"method":"GET","url":"/products/4","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50546},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:41.994Z","service":"catalog","reqId":"poruchka-5","res":{"statusCode":200},"responseTime":1.0372520000000804,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:41.996Z","service":"catalog","reqId":"poruchka-5","req":{"method":"POST","url":"/products/4/stock","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50558},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:41.997Z","service":"catalog","reqId":"poruchka-5","res":{"statusCode":200},"responseTime":0.8790639999997438,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:48.206Z","service":"catalog","reqId":"poruchka-6","req":{"method":"GET","url":"/products/4","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50546},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:48.208Z","service":"catalog","reqId":"poruchka-7","req":{"method":"GET","url":"/products/4","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50564},"msg":"incoming request"}
+{"level":50,"time":"2026-12-29T19:11:47.418Z","service":"orders","reqId":"poruchka-7","err":{"type":"CatalogError","message":"каталогът не отговаря: The operation was aborted due to timeout","stack":"Error: каталогът не отговаря\n    at HttpCatalogClient.call (file:///app/dist/catalog-client.js:45:19)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n  
+{"level":30,"time":"2026-12-29T19:11:47.419Z","service":"orders","reqId":"poruchka-7","res":{"statusCode":503},"responseTime":2001.9687170000016,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:48.127Z","service":"orders","reqId":"poruchka-8","req":{"method":"POST","url":"/orders","host":"127.0.0.1:3002","remoteAddress":"172.18.0.1","remotePort":60210},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:48.212Z","service":"orders","reqId":"poruchka-8","dependency":"catalog","path":"/products/4","result":"200","ms":85,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:48.219Z","service":"orders","reqId":"poruchka-8","dependency":"catalog","path":"/products/4/stock","result":"200","ms":7,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:48.221Z","service":"orders","reqId":"poruchka-8","res":{"statusCode":201},"responseTime":93.45869499999935,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:48.928Z","service":"orders","reqId":"poruchka-9","req":{"method":"POST","url":"/orders","host":"127.0.0.1:3002","remoteAddress":"172.18.0.1","remotePort":60218},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:48.931Z","service":"orders","reqId":"poruchka-9","dependency":"catalog","path":"/products/4","result":"200","ms":2,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:48.933Z","service":"orders","reqId":"poruchka-9","dependency":"catalog","path":"/products/4/stock","result":"200","ms":2,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:48.934Z","service":"orders","reqId":"poruchka-9","res":{"statusCode":201},"responseTime":5.928595999999743,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:49.641Z","service":"orders","reqId":"poruchka-10","req":{"method":"POST","url":"/orders","host":"127.0.0.1:3002","remoteAddress":"172.18.0.1","remotePort":60230},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:49.644Z","service":"orders","reqId":"poruchka-10","dependency":"catalog","path":"/products/4","result":"200","ms":2,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:49.646Z","service":"orders","reqId":"poruchka-10","dependency":"catalog","path":"/products/4/stock","result":"200","ms":2,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:49.647Z","service":"orders","reqId":"poruchka-10","res":{"statusCode":201},"responseTime":5.052475000000413,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:50.354Z","service":"orders","reqId":"poruchka-11","req":{"method":"POST","url":"/orders","host":"127.0.0.1:3002","remoteAddress":"172.18.0.1","remotePort":60232},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:50.356Z","service":"orders","reqId":"poruchka-11","dependency":"catalog","path":"/products/4","result":"200","ms":2,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:50.358Z","service":"orders","reqId":"poruchka-11","dependency":"catalog","path":"/products/4/stock","result":"200","ms":2,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:50.360Z","service":"orders","reqId":"poruchka-11","res":{"statusCode":201},"responseTime":5.9800279999999475,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:51.068Z","service":"orders","reqId":"poruchka-12","req":{"method":"POST","url":"/orders","host":"127.0.0.1:3002","remoteAddress":"172.18.0.1","remotePort":60244},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:51.070Z","service":"orders","reqId":"poruchka-12","dependency":"catalog","path":"/products/4","result":"200","ms":2,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:51.072Z","service":"orders","reqId":"poruchka-12","dependency":"catalog","path":"/products/4/stock","result":"200","ms":2,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:51.073Z","service":"orders","reqId":"poruchka-12","res":{"statusCode":201},"responseTime":4.942073000000164,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:51.780Z","service":"orders","reqId":"poruchka-13","req":{"method":"POST","url":"/orders","host":"127.0.0.1:3002","remoteAddress":"172.18.0.1","remotePort":60250},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:51.782Z","service":"orders","reqId":"poruchka-13","dependency":"catalog","path":"/products/4","result":"200","ms":2,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:51.784Z","service":"orders","reqId":"poruchka-13","dependency":"catalog","path":"/products/4/stock","result":"200","ms":2,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:51.784Z","service":"orders","reqId":"poruchka-13","res":{"statusCode":201},"responseTime":4.502073999999993,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:52.492Z","service":"orders","reqId":"poruchka-14","req":{"method":"POST","url":"/orders","host":"127.0.0.1:3002","remoteAddress":"172.18.0.1","remotePort":60260},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:52.494Z","service":"orders","reqId":"poruchka-14","dependency":"catalog","path":"/products/4","result":"200","ms":2,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:52.495Z","service":"orders","reqId":"poruchka-14","dependency":"catalog","path":"/products/4/stock","result":"200","ms":2,"msg":"извикване на каталога"}
+{"level":30,"time":"2026-12-29T19:11:52.496Z","service":"orders","reqId":"poruchka-14","res":{"statusCode":201},"responseTime":4.515809000000445,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:48.210Z","service":"catalog","reqId":"poruchka-8","req":{"method":"GET","url":"/products/4","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":34758},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:48.214Z","service":"catalog","reqId":"poruchka-8","res":{"statusCode":200},"responseTime":1.0125570000000153,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:48.214Z","service":"catalog","reqId":"poruchka-8","req":{"method":"POST","url":"/products/4/stock","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50558},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:48.219Z","service":"catalog","reqId":"poruchka-8","res":{"statusCode":200},"responseTime":5.063936999998987,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:48.930Z","service":"catalog","reqId":"poruchka-9","req":{"method":"GET","url":"/products/4","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":34758},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:48.931Z","service":"catalog","reqId":"poruchka-9","res":{"statusCode":200},"responseTime":1.1036139999996522,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:48.932Z","service":"catalog","reqId":"poruchka-9","req":{"method":"POST","url":"/products/4/stock","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50558},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:48.933Z","service":"catalog","reqId":"poruchka-9","res":{"statusCode":200},"responseTime":1.392744999999195,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:49.642Z","service":"catalog","reqId":"poruchka-10","req":{"method":"GET","url":"/products/4","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":34758},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:49.643Z","service":"catalog","reqId":"poruchka-10","res":{"statusCode":200},"responseTime":0.8992559999987861,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:49.644Z","service":"catalog","reqId":"poruchka-10","req":{"method":"POST","url":"/products/4/stock","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50558},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:49.645Z","service":"catalog","reqId":"poruchka-10","res":{"statusCode":200},"responseTime":1.0898180000003777,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:50.355Z","service":"catalog","reqId":"poruchka-11","req":{"method":"GET","url":"/products/4","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":34758},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:50.356Z","service":"catalog","reqId":"poruchka-11","res":{"statusCode":200},"responseTime":0.798503999998502,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:50.357Z","service":"catalog","reqId":"poruchka-11","req":{"method":"POST","url":"/products/4/stock","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50558},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:50.358Z","service":"catalog","reqId":"poruchka-11","res":{"statusCode":200},"responseTime":1.0259970000006433,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:51.069Z","service":"catalog","reqId":"poruchka-12","req":{"method":"GET","url":"/products/4","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":34758},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:51.070Z","service":"catalog","reqId":"poruchka-12","res":{"statusCode":200},"responseTime":0.906157000001258,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:51.070Z","service":"catalog","reqId":"poruchka-12","req":{"method":"POST","url":"/products/4/stock","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50558},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:51.071Z","service":"catalog","reqId":"poruchka-12","res":{"statusCode":200},"responseTime":0.8686799999995856,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:51.781Z","service":"catalog","reqId":"poruchka-13","req":{"method":"GET","url":"/products/4","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":34758},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:51.782Z","service":"catalog","reqId":"poruchka-13","res":{"statusCode":200},"responseTime":0.7952380000024277,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:51.783Z","service":"catalog","reqId":"poruchka-13","req":{"method":"POST","url":"/products/4/stock","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50558},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:51.783Z","service":"catalog","reqId":"poruchka-13","res":{"statusCode":200},"responseTime":0.8486789999988105,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:52.492Z","service":"catalog","reqId":"poruchka-14","req":{"method":"GET","url":"/products/4","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":34758},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:52.493Z","service":"catalog","reqId":"poruchka-14","res":{"statusCode":200},"responseTime":0.817642000001797,"msg":"request completed"}
+{"level":30,"time":"2026-12-29T19:11:52.494Z","service":"catalog","reqId":"poruchka-14","req":{"method":"POST","url":"/products/4/stock","host":"catalog:3001","remoteAddress":"172.18.0.4","remotePort":50558},"msg":"incoming request"}
+{"level":30,"time":"2026-12-29T19:11:52.495Z","service":"catalog","reqId":"poruchka-14","res":{"statusCode":200},"responseTime":0.9180329999981041,"msg":"request completed"}
+== Показатели на поръчките ==
+http_requests_total{method="GET",route="/health",status="200"} 9
+http_requests_total{method="POST",route="/orders",status="201"} 12
+http_requests_total{method="POST",route="/orders",status="503"} 2
+http_requests_slow_total 2
+== Тайни в дневниците ==
+няма
