@@ -44,6 +44,9 @@ jobs:
       - name: Проверка на изискването p95 < 300 ms
         run: node scripts/latency.mjs
 
+      - name: Какво слуша по мрежата и кой стига до данните
+        run: sh scripts/network-check.sh
+
       - name: Списък на съставките (SBOM) за всяка услуга
         uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
         with:
