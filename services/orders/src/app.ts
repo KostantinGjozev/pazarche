@@ -18,16 +18,22 @@ export function buildApp(catalog: CatalogClient, repo: OrderRepo) {
       // Цената се взима от каталога, не от клиента, за да не може да се подправи.
       const product = await catalog.getProduct(productId!);
       if (!product) return reply.code(404).send({ error: "няма такъв продукт" });
-      if (product.stock < quantity!) {
+      if (!(await catalog.changeStock(productId!, -quantity!))) {
         return reply.code(409).send({ error: "няма достатъчна наличност" });
       }
 
-      const order = await repo.create({
-        productId: productId!,
-        quantity: quantity!,
-        totalCents: product.priceCents * quantity!,
-      });
-      return reply.code(201).send(order);
+      try {
+        const order = await repo.create({
+          productId: productId!,
+          quantity: quantity!,
+          totalCents: product.priceCents * quantity!,
+        });
+        return reply.code(201).send(order);
+      } catch (error) {
+        // Бройките вече са взети, затова се връщат, преди да се съобщи грешката.
+        await catalog.changeStock(productId!, quantity!);
+        throw error;
+      }
     }
   );
 

@@ -7,8 +7,8 @@ psql -v ON_ERROR_STOP=1 -v catalog_pw="$CATALOG_DB_PASSWORD" -v orders_pw="$ORDE
 CREATE ROLE catalog LOGIN PASSWORD :'catalog_pw';
 CREATE ROLE orders  LOGIN PASSWORD :'orders_pw';
 
--- Каталогът само чете продукти.
-GRANT SELECT ON products TO catalog;
+-- Каталогът чете продукти и променя само наличността им, не и цената.
+GRANT SELECT, UPDATE (stock) ON products TO catalog;
 
 -- Поръчките създава и чете поръчки. Цената взима от каталога, не от базата.
 GRANT SELECT, INSERT ON orders TO orders;
