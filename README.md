@@ -64,5 +64,6 @@ docker compose down -v
 ## Документи
 
 - [Технологичен профил (Е1)](docs/e1/tehnologichen-profil.md)
+- [Схема на архитектурата (Е2)](docs/e2/shema-na-arhitekturata.md)
 - [Дневник на оценките](docs/dnevnik-na-ocenkite.md)
 - [Декларация за изкуствен интелект](docs/deklaraciya-ai.md)
