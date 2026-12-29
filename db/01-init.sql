@@ -17,5 +17,7 @@ CREATE TABLE orders (
   product_id  INTEGER NOT NULL REFERENCES products(id),
   quantity    INTEGER NOT NULL CHECK (quantity > 0),
   total_cents INTEGER NOT NULL CHECK (total_cents >= 0),
+  -- Отпечатък на ключа, с който клиентът чете поръчката си.
+  access_key_hash TEXT NOT NULL,
   created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );

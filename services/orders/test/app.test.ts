@@ -99,4 +99,24 @@ describe("поръчки", () => {
     expect(seen[0]).toBe("proba-2");
     expect(seen[1]).toMatch(/^[0-9a-f-]{36}$/);
   });
+
+  it("показва поръчката само на този, който има нейния ключ", async () => {
+    const app = buildApp(fakeCatalog().client, new MemoryOrderRepo());
+    const order = async () =>
+      (await app.inject({ method: "POST", url: "/orders", payload: { productId: 1, quantity: 1 } })).json();
+    const read = (id: unknown, key?: string) =>
+      app.inject({ url: `/orders/${id}`, headers: key ? { "x-order-key": key } : {} });
+    const mine = await order();
+    const other = await order();
+
+    const ok = await read(mine.id, mine.accessKey);
+    expect(ok.statusCode).toBe(200);
+    expect(ok.json()).toEqual({ id: mine.id, productId: 1, quantity: 1, totalCents: 1200 });
+
+    // Чужда и несъществуваща поръчка изглеждат еднакво, за да не личи кои номера ги има.
+    for (const res of [await read(other.id), await read(other.id, mine.accessKey), await read(999, mine.accessKey), await read("abc", mine.accessKey)]) {
+      expect(res.statusCode).toBe(404);
+      expect(res.json()).toEqual({ error: "няма такава поръчка" });
+    }
+  });
 });

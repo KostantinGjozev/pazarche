@@ -46,7 +46,10 @@ export function buildApp(catalog: CatalogClient, repo: OrderRepo, log = false) {
   );
 
   app.get<{ Params: { id: string } }>("/orders/:id", async (req, reply) => {
-    const order = await repo.get(Number(req.params.id));
+    const id = Number(req.params.id);
+    const key = req.headers["x-order-key"];
+    const valid = Number.isInteger(id) && id > 0 && id <= 2147483647 && typeof key === "string";
+    const order = valid ? await repo.get(id, key) : undefined;
     if (!order) return reply.code(404).send({ error: "няма такава поръчка" });
     return order;
   });
