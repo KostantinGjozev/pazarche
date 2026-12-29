@@ -23,3 +23,18 @@ describe("каталог", () => {
     expect(res.statusCode).toBe(400);
   });
 });
+
+describe("промяна на наличността", () => {
+  const fresh = () =>
+    buildApp(new MemoryProductRepo([{ id: 1, name: "Мед от липа", priceCents: 1200, stock: 5 }]));
+  const change = (app: ReturnType<typeof buildApp>, payload: unknown, id = "1") =>
+    app.inject({ method: "POST", url: `/products/${id}/stock`, payload: payload as object });
+
+  it("намалява бройките", async () => {
+    const app = fresh();
+    const res = await change(app, { change: -2 });
+    expect(res.statusCode).toBe(200);
+    expect(res.json().stock).toBe(3);
+    expect((await app.inject({ url: "/products/1" })).json().stock).toBe(3);
+  });
+});
