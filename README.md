@@ -61,9 +61,14 @@ curl -X POST http://127.0.0.1:3002/orders -H "content-type: application/json" -d
 docker compose down -v
 ```
 
+Базата се създава само при първото пускане. Ако файловете в `db/` са променени, първо изпълнете `docker compose down -v`.
+
 ## Документи
 
 - [Технологичен профил (Е1)](docs/e1/tehnologichen-profil.md)
 - [Схема на архитектурата (Е2)](docs/e2/shema-na-arhitekturata.md)
+- [ADR 001: две услуги с обща база (Е2)](docs/e2/adr-001-dve-uslugi.md)
+- [ADR 002: отделни потребители в базата (Е2)](docs/e2/adr-002-otdelni-potrebiteli.md)
+- [Заплахи по STRIDE (Е2)](docs/e2/zaplahi-stride.md)
 - [Дневник на оценките](docs/dnevnik-na-ocenkite.md)
 - [Декларация за изкуствен интелект](docs/deklaraciya-ai.md)
