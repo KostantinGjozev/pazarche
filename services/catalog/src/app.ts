@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import Fastify from "fastify";
+import { createApp } from "./observability.js";
 import type { ProductRepo } from "./products.js";
 
 // Връща номера на продукта или undefined, ако не е цяло положително число.
@@ -17,10 +17,8 @@ function sameKey(given: unknown, expected: string): boolean {
 }
 
 // Без ключ промяната на наличността е затворена за всички.
-export function buildApp(repo: ProductRepo, internalKey = "") {
-  const app = Fastify({ logger: false });
-
-  app.get("/health", async () => ({ status: "ok" }));
+export function buildApp(repo: ProductRepo, internalKey = "", log = false) {
+  const app = createApp("catalog", log);
 
   app.get("/products", async () => repo.list());
 

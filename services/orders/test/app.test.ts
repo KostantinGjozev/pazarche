@@ -1,7 +1,9 @@
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { describe, it, expect } from "vitest";
 import { buildApp } from "../src/app.js";
 import { MemoryOrderRepo } from "../src/orders.js";
-import type { CatalogClient } from "../src/catalog-client.js";
+import { CatalogError, HttpCatalogClient, type CatalogClient } from "../src/catalog-client.js";
 
 // Фалшив каталог с три бройки, за да се тества логиката без мрежа.
 function fakeCatalog() {
@@ -64,5 +66,37 @@ describe("поръчки", () => {
     });
     expect(res.statusCode).toBe(500);
     expect(honey.stock).toBe(3);
+  });
+
+  it("казва ясно, че услугата временно не работи, без вътрешни подробности", async () => {
+    const { client } = fakeCatalog();
+    client.getProduct = async () => { throw new CatalogError("10.0.0.5 не отговаря"); };
+    const res = await buildApp(client, new MemoryOrderRepo()).inject({
+      method: "POST", url: "/orders", payload: { productId: 1, quantity: 1 },
+      headers: { "x-request-id": "proba-1" },
+    });
+    expect(res.statusCode).toBe(503);
+    expect(res.json()).toEqual({ error: "услугата временно не работи", requestId: "proba-1" });
+  });
+
+  it("предава номера на заявката към каталога", async () => {
+    const seen: unknown[] = [];
+    const server = createServer((req, res) => {
+      seen.push(req.headers["x-request-id"]);
+      res.statusCode = 404;
+      res.end();
+    }).listen(0);
+    const { port } = server.address() as AddressInfo;
+    const app = buildApp(new HttpCatalogClient(`http://127.0.0.1:${port}`, "k"), new MemoryOrderRepo());
+    const order = (id: string) =>
+      app.inject({
+        method: "POST", url: "/orders", payload: { productId: 1, quantity: 1 },
+        headers: { "x-request-id": id },
+      });
+    await order("proba-2");
+    await order("лош номер\n".replace(/[^\x20-\x7e]/g, "?"));
+    server.close();
+    expect(seen[0]).toBe("proba-2");
+    expect(seen[1]).toMatch(/^[0-9a-f-]{36}$/);
   });
 });

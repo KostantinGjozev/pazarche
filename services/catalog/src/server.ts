@@ -11,9 +11,10 @@ if (!url || !internalKey) {
 }
 
 const pool = new pg.Pool({ connectionString: url });
-const app = buildApp(new PgProductRepo(pool), internalKey);
+const app = buildApp(new PgProductRepo(pool), internalKey, true);
 const port = Number(process.env.PORT ?? 3001);
 
-app.listen({ port, host: "0.0.0.0" }).then(() => {
-  console.log(`Каталог слуша на порт ${port}`);
-});
+// Без този ред прекъсната връзка с базата спира целия процес.
+pool.on("error", (err) => app.log.error({ err }, "връзката с базата прекъсна"));
+
+app.listen({ port, host: "0.0.0.0" });
