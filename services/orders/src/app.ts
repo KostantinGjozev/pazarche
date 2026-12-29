@@ -1,4 +1,4 @@
-import Fastify from "fastify";
+import { createApp } from "./observability.js";
 import type { CatalogClient } from "./catalog-client.js";
 import type { OrderRepo } from "./orders.js";
 
@@ -10,10 +10,8 @@ function parseOrder(body: unknown): { productId: number; quantity: number } | un
   return { productId, quantity };
 }
 
-export function buildApp(catalog: CatalogClient, repo: OrderRepo) {
-  const app = Fastify({ logger: false });
-
-  app.get("/health", async () => ({ status: "ok" }));
+export function buildApp(catalog: CatalogClient, repo: OrderRepo, log = false) {
+  const app = createApp("orders", log);
 
   app.post<{ Body: unknown }>(
     "/orders",
@@ -26,9 +24,9 @@ export function buildApp(catalog: CatalogClient, repo: OrderRepo) {
       const { productId, quantity } = input;
 
       // Цената се взима от каталога, не от клиента, за да не може да се подправи.
-      const product = await catalog.getProduct(productId);
+      const product = await catalog.getProduct(productId, req);
       if (!product) return reply.code(404).send({ error: "няма такъв продукт" });
-      if (!(await catalog.changeStock(productId, -quantity))) {
+      if (!(await catalog.changeStock(productId, -quantity, req))) {
         return reply.code(409).send({ error: "няма достатъчна наличност" });
       }
 
@@ -41,7 +39,7 @@ export function buildApp(catalog: CatalogClient, repo: OrderRepo) {
         return reply.code(201).send(order);
       } catch (error) {
         // Бройките вече са взети, затова се връщат, преди да се съобщи грешката.
-        await catalog.changeStock(productId, quantity);
+        await catalog.changeStock(productId, quantity, req);
         throw error;
       }
     }
