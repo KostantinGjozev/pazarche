@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import Fastify from "fastify";
 import type { ProductRepo } from "./products.js";
 
@@ -7,7 +8,16 @@ function parseId(raw: string): number | undefined {
   return Number.isInteger(id) && id > 0 ? id : undefined;
 }
 
-export function buildApp(repo: ProductRepo) {
+// Сравнява ключа за еднакво време, за да не се отгатва знак по знак.
+function sameKey(given: unknown, expected: string): boolean {
+  if (typeof given !== "string" || expected === "") return false;
+  const a = Buffer.from(given);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+// Без ключ промяната на наличността е затворена за всички.
+export function buildApp(repo: ProductRepo, internalKey = "") {
   const app = Fastify({ logger: false });
 
   app.get("/health", async () => ({ status: "ok" }));
@@ -27,6 +37,9 @@ export function buildApp(repo: ProductRepo) {
   app.post<{ Params: { id: string }; Body: { change: number } }>(
     "/products/:id/stock",
     async (req, reply) => {
+      if (!sameKey(req.headers["x-internal-key"], internalKey)) {
+        return reply.code(403).send({ error: "нямате право на тази промяна" });
+      }
       const id = parseId(req.params.id);
       if (id === undefined) {
         return reply.code(400).send({ error: "невалиден идентификатор" });

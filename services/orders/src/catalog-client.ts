@@ -13,7 +13,7 @@ export interface CatalogClient {
 }
 
 export class HttpCatalogClient implements CatalogClient {
-  constructor(private baseUrl: string) {}
+  constructor(private baseUrl: string, private internalKey: string) {}
 
   async getProduct(id: number): Promise<CatalogProduct | undefined> {
     const res = await fetch(`${this.baseUrl}/products/${id}`, {
@@ -27,7 +27,7 @@ export class HttpCatalogClient implements CatalogClient {
   async changeStock(id: number, change: number): Promise<boolean> {
     const res = await fetch(`${this.baseUrl}/products/${id}/stock`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: { "content-type": "application/json", "x-internal-key": this.internalKey },
       body: JSON.stringify({ change }),
       signal: AbortSignal.timeout(2000),
     });

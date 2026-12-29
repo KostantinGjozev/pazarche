@@ -5,13 +5,14 @@ import { PgOrderRepo } from "./orders.js";
 
 const url = process.env.DATABASE_URL;
 const catalogUrl = process.env.CATALOG_URL;
-if (!url || !catalogUrl) {
-  console.error("Липсва DATABASE_URL или CATALOG_URL");
+const internalKey = process.env.INTERNAL_KEY;
+if (!url || !catalogUrl || !internalKey) {
+  console.error("Липсва DATABASE_URL, CATALOG_URL или INTERNAL_KEY");
   process.exit(1);
 }
 
 const pool = new pg.Pool({ connectionString: url });
-const app = buildApp(new HttpCatalogClient(catalogUrl), new PgOrderRepo(pool));
+const app = buildApp(new HttpCatalogClient(catalogUrl, internalKey), new PgOrderRepo(pool));
 const port = Number(process.env.PORT ?? 3002);
 
 app.listen({ port, host: "0.0.0.0" }).then(() => {

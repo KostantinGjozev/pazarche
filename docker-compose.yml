@@ -25,6 +25,7 @@ services:
       retries: 15
     environment:
       DATABASE_URL: postgres://catalog:catalog-dev-only@db:5432/pazarche
+      INTERNAL_KEY: internal-dev-only
       PORT: "3001"
     ports:
       - "3001:3001"
@@ -42,6 +43,7 @@ services:
     environment:
       DATABASE_URL: postgres://orders:orders-dev-only@db:5432/pazarche
       CATALOG_URL: http://catalog:3001
+      INTERNAL_KEY: internal-dev-only
       PORT: "3002"
     ports:
       - "3002:3002"
