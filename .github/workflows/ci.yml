@@ -15,8 +15,8 @@ jobs:
       run:
         working-directory: services/${{ matrix.service }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: "22.12"
       - run: npm ci
@@ -29,7 +29,7 @@ jobs:
     needs: test
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Изграждане и стартиране на системата
         run: docker compose up -d --build --wait
@@ -42,13 +42,13 @@ jobs:
             -d '{"productId":1,"quantity":2}'
 
       - name: Списък на съставките (SBOM) за всяка услуга
-        uses: anchore/sbom-action@v0
+        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
         with:
           image: pazarche-catalog
           format: cyclonedx-json
           output-file: sbom-catalog.cdx.json
           upload-artifact: false
-      - uses: anchore/sbom-action@v0
+      - uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
         with:
           image: pazarche-orders
           format: cyclonedx-json
@@ -58,7 +58,7 @@ jobs:
       - name: Запазване на образите като артефакт
         run: docker save pazarche-catalog pazarche-orders | gzip > images.tar.gz
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: pazarche-${{ github.sha }}
           path: |

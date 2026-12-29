@@ -17,7 +17,7 @@ services:
     build: ./services/catalog
     image: pazarche-catalog
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:3001/health"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3001/health"]
       interval: 2s
       retries: 15
     environment:
@@ -33,7 +33,7 @@ services:
     build: ./services/orders
     image: pazarche-orders
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:3002/health"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3002/health"]
       interval: 2s
       retries: 15
     environment:
