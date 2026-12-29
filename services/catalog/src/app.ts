@@ -18,5 +18,18 @@ export function buildApp(repo: ProductRepo) {
     return product;
   });
 
+  app.post<{ Params: { id: string }; Body: { change: number } }>(
+    "/products/:id/stock",
+    async (req, reply) => {
+      const id = Number(req.params.id);
+      if (!Number.isInteger(id) || id <= 0) {
+        return reply.code(400).send({ error: "невалиден идентификатор" });
+      }
+      const product = await repo.changeStock(id, req.body.change);
+      if (!product) return reply.code(404).send({ error: "няма такъв продукт" });
+      return product;
+    }
+  );
+
   return app;
 }

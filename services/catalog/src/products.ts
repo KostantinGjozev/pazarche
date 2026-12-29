@@ -11,6 +11,7 @@ export interface Product {
 export interface ProductRepo {
   list(): Promise<Product[]>;
   get(id: number): Promise<Product | undefined>;
+  changeStock(id: number, change: number): Promise<Product | undefined>;
 }
 
 export class PgProductRepo implements ProductRepo {
@@ -30,10 +31,24 @@ export class PgProductRepo implements ProductRepo {
     );
     return r.rows[0];
   }
+
+  async changeStock(id: number, change: number): Promise<Product | undefined> {
+    const r = await this.pool.query(
+      `UPDATE products SET stock = stock + $2 WHERE id = $1
+       RETURNING id, name, price_cents AS "priceCents", stock`,
+      [id, change]
+    );
+    return r.rows[0];
+  }
 }
 
 export class MemoryProductRepo implements ProductRepo {
   constructor(private items: Product[]) {}
   async list() { return this.items; }
   async get(id: number) { return this.items.find((p) => p.id === id); }
+  async changeStock(id: number, change: number) {
+    const product = this.items.find((p) => p.id === id);
+    if (product) product.stock += change;
+    return product;
+  }
 }
