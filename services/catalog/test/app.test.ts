@@ -37,4 +37,17 @@ describe("промяна на наличността", () => {
     expect(res.json().stock).toBe(3);
     expect((await app.inject({ url: "/products/1" })).json().stock).toBe(3);
   });
+
+  it("отказва, когато бройките не стигат, и не ги променя", async () => {
+    const app = fresh();
+    const res = await change(app, { change: -6 });
+    expect(res.statusCode).toBe(409);
+    expect((await app.inject({ url: "/products/1" })).json().stock).toBe(5);
+  });
+
+  it("отказва промяна, която не е цяло число", async () => {
+    for (const bad of [0, 1.5, "2", null]) {
+      expect((await change(fresh(), { change: bad })).statusCode).toBe(400);
+    }
+  });
 });
