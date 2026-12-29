@@ -7,6 +7,8 @@ export interface Product {
   stock: number;
 }
 
+const COLUMNS = 'id, name, price_cents AS "priceCents", stock';
+
 // Хранилището е зад интерфейс, за да може тестът да работи без база.
 export interface ProductRepo {
   list(): Promise<Product[]>;
@@ -20,14 +22,14 @@ export class PgProductRepo implements ProductRepo {
 
   async list(): Promise<Product[]> {
     const r = await this.pool.query(
-      'SELECT id, name, price_cents AS "priceCents", stock FROM products ORDER BY id'
+      `SELECT ${COLUMNS} FROM products ORDER BY id`
     );
     return r.rows;
   }
 
   async get(id: number): Promise<Product | undefined> {
     const r = await this.pool.query(
-      'SELECT id, name, price_cents AS "priceCents", stock FROM products WHERE id = $1',
+      `SELECT ${COLUMNS} FROM products WHERE id = $1`,
       [id]
     );
     return r.rows[0];
@@ -37,7 +39,7 @@ export class PgProductRepo implements ProductRepo {
     const r = await this.pool.query(
       `UPDATE products SET stock = stock + $2
        WHERE id = $1 AND stock + $2 >= 0
-       RETURNING id, name, price_cents AS "priceCents", stock`,
+       RETURNING ${COLUMNS}`,
       [id, change]
     );
     return r.rows[0];
