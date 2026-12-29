@@ -56,6 +56,9 @@ jobs:
       - name: Клиентът вижда само своята поръчка
         run: node scripts/order-privacy.mjs
 
+      - name: Един клиент не може да залее магазина
+        run: node scripts/flood.mjs
+
       - name: Списък на съставките (SBOM) за всяка услуга
         uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
         with:

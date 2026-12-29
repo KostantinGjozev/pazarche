@@ -1,4 +1,5 @@
 import { createApp } from "./observability.js";
+import { limitRequests } from "./rate-limit.js";
 import type { CatalogClient } from "./catalog-client.js";
 import type { OrderRepo } from "./orders.js";
 
@@ -10,8 +11,9 @@ function parseOrder(body: unknown): { productId: number; quantity: number } | un
   return { productId, quantity };
 }
 
-export function buildApp(catalog: CatalogClient, repo: OrderRepo, log = false) {
+export function buildApp(catalog: CatalogClient, repo: OrderRepo, log = false, maxPerMinute = 60) {
   const app = createApp("orders", log);
+  limitRequests(app, maxPerMinute);
 
   app.post<{ Body: unknown }>(
     "/orders",

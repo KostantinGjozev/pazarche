@@ -1,5 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
+import type { FastifyRequest } from "fastify";
 import { createApp } from "./observability.js";
+import { limitRequests } from "./rate-limit.js";
 import type { ProductRepo } from "./products.js";
 
 // Връща номера на продукта или undefined, ако не е цяло положително число.
@@ -17,8 +19,12 @@ function sameKey(given: unknown, expected: string): boolean {
 }
 
 // Без ключ промяната на наличността е затворена за всички.
-export function buildApp(repo: ProductRepo, internalKey = "", log = false) {
+export function buildApp(repo: ProductRepo, internalKey = "", log = false, maxPerMinute = 300) {
   const app = createApp("catalog", log);
+  const isInternal = (req: FastifyRequest) => sameKey(req.headers["x-internal-key"], internalKey);
+
+  // Всички поръчки идват от един адрес, затова вътрешните заявки не се броят.
+  limitRequests(app, maxPerMinute, isInternal);
 
   app.get("/products", async () => repo.list());
 
@@ -35,7 +41,7 @@ export function buildApp(repo: ProductRepo, internalKey = "", log = false) {
   app.post<{ Params: { id: string }; Body: { change: number } }>(
     "/products/:id/stock",
     async (req, reply) => {
-      if (!sameKey(req.headers["x-internal-key"], internalKey)) {
+      if (!isInternal(req)) {
         return reply.code(403).send({ error: "нямате право на тази промяна" });
       }
       const id = parseId(req.params.id);

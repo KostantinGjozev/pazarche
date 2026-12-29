@@ -1,6 +1,8 @@
 // Мери закъснението на каталога и проверява изискването p95 < 300 ms.
 // Употреба: node scripts/latency.mjs [адрес]
 const url = process.argv[2] ?? "http://127.0.0.1:3001/products";
+// С вътрешния ключ заявките не се ограничават и се мери самият каталог.
+const KEY = process.env.INTERNAL_KEY ?? "internal-dev-only";
 const TOTAL = 1000;
 const PARALLEL = 10;
 const LIMIT_MS = 300;
@@ -12,7 +14,7 @@ async function worker() {
   while (sent < TOTAL) {
     sent++;
     const start = performance.now();
-    const res = await fetch(url);
+    const res = await fetch(url, { headers: { "x-internal-key": KEY } });
     await res.arrayBuffer();
     if (!res.ok) throw new Error(`каталогът върна ${res.status}`);
     times.push(performance.now() - start);
