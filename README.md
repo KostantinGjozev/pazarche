@@ -70,5 +70,7 @@ docker compose down -v
 - [ADR 001: две услуги с обща база (Е2)](docs/e2/adr-001-dve-uslugi.md)
 - [ADR 002: отделни потребители в базата (Е2)](docs/e2/adr-002-otdelni-potrebiteli.md)
 - [Заплахи по STRIDE (Е2)](docs/e2/zaplahi-stride.md)
+- [Презентация за защитата на Е2 (текст)](docs/e2/prezentaciya.md)
+- [Обобщение и доказателства (Е3, в ход)](docs/e3/obobshtenie.md)
 - [Дневник на оценките](docs/dnevnik-na-ocenkite.md)
 - [Декларация за изкуствен интелект](docs/deklaraciya-ai.md)
